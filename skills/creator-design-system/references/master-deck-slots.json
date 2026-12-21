@@ -22181,7 +22181,7 @@
      "sample": "zoho.com/creator",
      "size_pt": 10.0,
      "max_chars": 25,
-     "role": "content",
+     "role": "label",
      "room_pt": 0,
      "wrap": true,
      "fonts": [
