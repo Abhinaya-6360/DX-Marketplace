@@ -1,6 +1,6 @@
 ---
 name: creator-design-system
-description: Zoho Creator's CDS 2.0 brand system for marketing work. Use it for anything Zoho Creator marketers make — presentations and decks for Zoho Show, LinkedIn/Instagram/X/Facebook posts, stories, carousels, YouTube thumbnails, video backgrounds, email headers, email newsletters, banners, webinar promos, customer-quote posts, landing pages and zoho.com/creator web drafts. Trigger whenever the request mentions Zoho Creator, Creator, CDS, our brand, brand guidelines, on-brand, a deck, slides, a post, a banner, a thumbnail or a campaign asset, even if the user doesn't name the design system. It holds the CDS 2.0 tokens, logos, fonts, gradients, the 58-slide Zoho Show deck (with 13 infographic slides), and the brand rules (red only for the main CTA and form error messages, violet only for AI and partner content, Zoho logo placement), and it builds decks as editable .pptx and visuals as exact-size PNGs.
+description: Zoho Creator's CDS 2.0 brand system for marketing work. Use it for anything Zoho Creator marketers make — presentations and decks for Zoho Show, LinkedIn/Instagram/X/Facebook posts, stories, carousels, YouTube thumbnails, video backgrounds, email headers, email newsletters, banners, webinar promos, customer-quote posts, landing pages and zoho.com/creator web drafts. Trigger whenever the request mentions Zoho Creator, Creator, CDS, our brand, brand guidelines, on-brand, a deck, slides, a post, a banner, a thumbnail or a campaign asset, even if the user doesn't name the design system. It holds the CDS 2.0 tokens, logos, fonts, gradients, the 258-slide Zoho Creator master deck 2026 (S001–S258, from Figma) plus the older 58-slide Zoho Show deck, and the brand rules (red only for the main CTA and form error messages, violet only for AI and partner content, Zoho logo placement), and it builds decks as editable .pptx and visuals as exact-size PNGs.
 ---
 
 # Zoho Creator · CDS 2.0
@@ -128,7 +128,7 @@ set and the CDS templates. Never improvise outside it.
    - `assets/illustrations/style/` — six reference illustrations in the CDS style; `scripts/illustration.py` draws, checks and renders new ones (`references/illustrations.md`).
    - `scripts/check_system.py` — the system guard: emoji, outside colours, fonts and icons, red and violet use, WCAG AA contrast; `pairs` lists the AA-safe colour pairs.
    - `scripts/build_email.py` — builds email newsletters (email-safe HTML + images, zipped).
-   - `assets/deck/` — the 58-slide Zoho Show deck (plus one divider slide; 47–59 are infographics); `scripts/build_deck.py` and `check_deck.py` build and check decks.
+   - `assets/deck/` — the master deck 2026 (`CDS-2.0-Creator-Master-Deck-2026.pptx`, 258 slides S001–S258; contact sheets in `master-previews/`; slots in `references/master-deck-slots.json`) — start every deck from it — and the older 59-slide classic deck. `scripts/build_deck.py` and `check_deck.py` build and check decks; `deck_new.py` builds a slide the master deck doesn't have from CDS 2.0 and flags anything outside it.
 4. Before handing anything over, run `python scripts/check_system.py <file>` on what you made
    (the .html, .pptx, or the brief .json for PNG and PDF output), then run through
    `references/brand-check.md`, fix what fails, and give the marketer the "tell the marketer" list.

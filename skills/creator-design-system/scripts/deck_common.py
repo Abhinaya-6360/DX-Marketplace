@@ -1,15 +1,65 @@
 """Shared helpers for the CDS 2.0 deck scripts.
 
-The source deck is assets/deck/CDS-2.0-Creator-Deck-All-Slides.pptx (59 slides:
-1-30 standard, 31 divider, 32-46 extras, 47-59 infographics). Never edit it in place; scripts
-always write a new file.
+Two source decks (never edit either in place; scripts always write a new file):
+- master: assets/deck/CDS-2.0-Creator-Master-Deck-2026.pptx — the 258-slide master deck (S001–S258),
+  converted from the CDS-2.0 Figma file. Each slide is the Figma artwork as one picture with every
+  text layer on top as editable Zoho Puvi text. Its slots are in references/master-deck-slots.json.
+- classic: assets/deck/CDS-2.0-Creator-Deck-All-Slides.pptx (59 slides: 1-30 standard,
+  31 divider, 32-46 extras, 47-59 infographics). Slots in references/deck-slots.json.
+A plan uses one deck: "S001"-style sources are the master deck, numbers are the classic deck.
 """
+import json
+import re
 from pathlib import Path
 from pptx import Presentation
 
 SKILL_DIR = Path(__file__).resolve().parent.parent
 SOURCE_DECK = SKILL_DIR / "assets" / "deck" / "CDS-2.0-Creator-Deck-All-Slides.pptx"
+MASTER_DECK = SKILL_DIR / "assets" / "deck" / "CDS-2.0-Creator-Master-Deck-2026.pptx"
+MASTER_SLOTS = SKILL_DIR / "references" / "master-deck-slots.json"
 EMU_PER_PT = 12700
+LABEL_RE = re.compile(r"^S(\d{3})$")
+
+
+def plan_deck(plan):
+    """'master' when the plan's slides are S001-style labels (or "deck": "master"), else 'classic'."""
+    srcs = [s.get("source") for s in plan.get("slides", []) if "source" in s]
+    master = [isinstance(x, str) and bool(LABEL_RE.match(x)) for x in srcs]
+    if plan.get("deck") == "master" or (master and all(master)):
+        if not all(master):
+            raise SystemExit('A master-deck plan uses labels like "S045" for every source slide.')
+        return "master"
+    if any(master):
+        raise SystemExit("One deck per plan: use S001–S258 (master deck) or 1–59 (classic deck), not both.")
+    return "classic"
+
+
+def deck_path(kind):
+    return MASTER_DECK if kind == "master" else SOURCE_DECK
+
+
+def master_index(label):
+    """S001 -> 0. Exits with a clear message for a label outside S001–S258."""
+    m = LABEL_RE.match(str(label))
+    n = int(m.group(1)) if m else 0
+    total = master_slots()["count"]
+    if not 1 <= n <= total:
+        raise SystemExit(f"{label} isn't a master-deck slide (S001–S{total:03d}).")
+    return n - 1
+
+
+_MASTER = None
+
+
+def master_slots():
+    global _MASTER
+    if _MASTER is None:
+        _MASTER = json.load(open(MASTER_SLOTS))
+    return _MASTER
+
+
+def master_slide(label):
+    return master_slots()["slides"][master_index(label)]
 DIVIDER_SLIDE = 31
 CLOSING_SLIDES = {30, 46}
 EXTRA_SLIDES = set(range(32, 60))
@@ -102,6 +152,42 @@ def lines_needed(shape, text, fs):
                 cur = trial
         total += n
     return total
+
+
+def fit_fixed(shape, text, room, apply=False, sample=None):
+    """Master-deck slides: the artwork is one picture, so nothing can move out of the way.
+    The box grows only into `room` (pt of clear space Figma leaves under it, inside its card),
+    then the type steps down at most two sizes. A box that didn't wrap in Figma wraps at its width.
+    Same return as fit_text."""
+    fs = font_size(shape)
+    E = EMU_PER_PT
+    h = shape.height / E
+    sample = shape.text_frame.text if sample is None else sample
+    sample_lines = lines_needed(shape, sample, fs) if sample.strip() else 1
+    if apply and (sample_lines > 1 or lines_needed(shape, text, fs) > 1):
+        shape.text_frame._txBody.bodyPr.set("wrap", "square")     # a one-line box stays one line
+    slack = max(0.0, h - sample_lines * line_height(shape, fs))
+    eff_h = max(h, sample_lines * line_height(shape, fs) + slack)
+    for k in range(MAX_STEPS + 1):
+        size = step_size(fs, k)
+        if k and size == step_size(fs, k - 1):
+            break
+        n_lines = lines_needed(shape, text, size)
+        need = n_lines * line_height(shape, size) + slack
+        grow = max(0.0, need - eff_h)
+        long_title = grow and size >= 28 and n_lines > 3 and k < MAX_STEPS and step_size(fs, k + 1) < size
+        if grow <= room + 0.5 and not long_title:
+            if apply:
+                if k:
+                    from pptx.util import Pt
+                    for p in shape.text_frame.paragraphs:
+                        for r in p.runs:
+                            if r.font.size:
+                                r.font.size = Pt(step_size(r.font.size.pt, k))
+                if grow:
+                    shape.height = int(shape.height + grow * E)
+            return {"steps": k, "grow": round(grow)}
+    return None
 
 
 def fit_text(slide, shape, text, apply=False, sample=None):
