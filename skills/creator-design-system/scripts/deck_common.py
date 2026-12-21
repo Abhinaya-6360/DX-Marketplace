@@ -315,7 +315,7 @@ def sample_images(slide):
 
 # Slide 8's three step cards hold drawn sample screens but aren't named "(replace)".
 SCREEN_SHAPES_BY_SLIDE = {8: {"Shape 3", "Shape 19", "Shape 41"}}
-FIXED_LABELS = {"thank you", "?"}
+FIXED_LABELS = {"thank you", "?", "zoho.com/creator"}   # fixed wording or the real web address: never listed as sample text
 
 
 def screen_regions(slide_no, slide):

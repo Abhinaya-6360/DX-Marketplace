@@ -12,7 +12,7 @@ Exit code 1 if there are errors.
 import json
 import sys
 from pptx import Presentation
-from deck_common import (walk, text_slots, sample_images, capacity, fit_text, fit_fixed, fit_note, screen_regions, slot_role,
+from deck_common import (FIXED_LABELS, walk, text_slots, sample_images, capacity, fit_text, fit_fixed, fit_note, screen_regions, slot_role,
                          DIVIDER_SLIDE, CLOSING_SLIDES, plan_deck, deck_path, master_index, master_slide)
 
 COVERS = {1, 32, 33}
@@ -112,7 +112,8 @@ def check_master(plan, prs, errors, checks):
                               "Even two type sizes smaller it doesn't fit the space in the artwork; shorten it (ask the person first).")
             elif r["steps"] or r["grow"]:
                 checks.append(f"Slide {pos} ({lab}): slot {sid}: {fit_note(r).replace(' (blocks below moved down)', '')}, to suit the content. Look at it in place.")
-        left = [sl["sample"].strip() for sid, sl in slots.items() if sid not in new and sl["role"] in ("content", "source")]
+        left = [sl["sample"].strip() for sid, sl in slots.items() if sid not in new and sl["role"] in ("content", "source")
+                and sl["sample"].strip().lower() not in FIXED_LABELS]
         if left:
             short = "; ".join(t.replace("\n", " / ")[:40] for t in left[:4])
             checks.append(f"Slide {pos} ({lab}): {len(left)} slot(s) still have sample text — {short}{' …' if len(left) > 4 else ''}")

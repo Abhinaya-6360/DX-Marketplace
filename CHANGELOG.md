@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.9.1 — Dec 2026
+- check_deck no longer lists the real web address `zoho.com/creator` as sample text to replace (S258's closing slide and any classic slide). It joins "Thank you" as fixed wording; S258 now asks only for the closing line and the presenter's email.
+
 ## 2.9.0 — Dec 2026
 - **Zoho Creator master deck 2026** is now the main source for decks: `assets/deck/CDS-2.0-Creator-Master-Deck-2026.pptx`, all 258 slides (S001–S258) converted from the CDS-2.0 Figma file (page "Master deck 2026 · All slides"; Figma is the source, not the Zoho Show copy). Each slide is its Figma artwork as one picture with every text layer on top as editable Zoho Puvi text at the exact Figma position, size, colour, spacing and alignment. Page numbers are live slide-number fields; speaker notes give the slide label, layout, its animation in the master deck and the Figma link.
 - `references/master-deck-slots.json`: every slide's layout, title, text slots (id, sample, size, max characters, role, clear space under the box), whether it uses violet, and anything in it outside CDS 2.0. Contact sheets `assets/deck/master-previews/sheet-01.jpg`…`sheet-09.jpg` show all 258 slides, labelled.
