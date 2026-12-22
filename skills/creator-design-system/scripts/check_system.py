@@ -316,7 +316,7 @@ for v in ICONS.values():
     for w in ("regular", "fill"):
         ICON_BODIES |= set(re.findall(r"""\bd=["']([^"']{20,})["']""", v[w]["body"]))
 ASSET_PATHS = set()
-for p in [x for d in ("logos", "shapes", "patterns", "illustrations") for x in (A / d).rglob("*.svg")]:
+for p in [x for d in ("logos", "shapes", "patterns", "illustrations", "badges") for x in (A / d).rglob("*.svg")]:
     ASSET_PATHS |= set(re.findall(r"""\bd=["']([^"']{20,})["']""", p.read_text(errors="ignore")))
 
 
@@ -338,6 +338,8 @@ ICON_FONT_RE = re.compile(r"""class\s*=\s*["'][^"']*\b(?:fa[srlbdt]?|fa-[\w-]+|m
 
 def check_html(src, email=False, topic=None):
     out = []
+    # official certification badges (scripts/badge.py) keep their Figma colours, like the logo: not checked
+    src = re.sub(r"<svg\b[^>]*data-cds-badge=[\"'][\w-]+[\"'].*?</svg>", "", src, flags=re.S | re.I)
     mt = re.search(r"""name=["']cds-topic["']\s+content=["'](\w+)["']""", src)
     if not topic and mt and mt.group(1) in ("ai", "partner"):
         topic = mt.group(1)
