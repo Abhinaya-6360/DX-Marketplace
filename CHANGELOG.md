@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.10.0 — Dec 2026
+- **Certification badges** (Figma page "Badges" in the CDS 2.0 library): Certified Developer Associate (ZCCA… IDs, gold star) and Certified Business User (CCBU… IDs). The artwork never changes; only the holder's certificate ID does. New `scripts/badge.py` fills in the ID in Zoho Puvi Medium at the exact Figma position and exports SVG (ID drawn as outlines, no font needed) or a transparent PNG. It refuses IDs that aren't 4–14 letters and numbers or don't fit, and warns when the prefix doesn't match the badge. Artwork in `assets/badges/`, rules and how to use a badge in a congratulations post, profile or print in `references/badges.md`. Claude asks for the real ID and never invents one or publishes the sample IDs.
+- check_system treats an official badge (`data-cds-badge`) like the logo: its own colours aren't flagged; everything around it is still checked.
+
 ## 2.9.1 — Dec 2026
 - check_deck no longer lists the real web address `zoho.com/creator` as sample text to replace (S258's closing slide and any classic slide). It joins "Thank you" as fixed wording; S258 now asks only for the closing line and the presenter's email.
 
