@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.10.1 — Dec 2026
+- The certification badges are now one Figma component set, **Certification badge**, on the **Brand · Badges** page: a Certification variant (Developer Associate, Business User) and an ID text property. `references/badges.md` points at the new components (nodes 2023-1693 and 2023-1862); the old loose groups were removed from Figma. The badge artwork and `scripts/badge.py` are unchanged.
+
 ## 2.10.0 — Dec 2026
 - **Certification badges** (Figma page "Badges" in the CDS 2.0 library): Certified Developer Associate (ZCCA… IDs, gold star) and Certified Business User (CCBU… IDs). The artwork never changes; only the holder's certificate ID does. New `scripts/badge.py` fills in the ID in Zoho Puvi Medium at the exact Figma position and exports SVG (ID drawn as outlines, no font needed) or a transparent PNG. It refuses IDs that aren't 4–14 letters and numbers or don't fit, and warns when the prefix doesn't match the badge. Artwork in `assets/badges/`, rules and how to use a badge in a congratulations post, profile or print in `references/badges.md`. Claude asks for the real ID and never invents one or publishes the sample IDs.
 - check_system treats an official badge (`data-cds-badge`) like the logo: its own colours aren't flagged; everything around it is still checked.

@@ -1,12 +1,12 @@
 # Certification badges
 
-Zoho Creator certification badges, from the **Badges** page of the CDS 2.0 Figma library. Each badge shows
+Zoho Creator certification badges, from the **Brand · Badges** page of the CDS 2.0 Figma library (component set "Certification badge", with a Certification variant and an ID text property). Each badge shows
 the certification and the holder's **certificate ID**. The artwork never changes; only the ID does.
 
 | Badge | Slug | IDs start with | Figma |
 | --- | --- | --- | --- |
-| Certified Developer Associate (gold star under the ID) | `developer-associate` | ZCCA | node 1636-84111 |
-| Certified Business User (no star) | `business-user` | CCBU | node 1636-84337 |
+| Certified Developer Associate (gold star under the ID) | `developer-associate` | ZCCA | Certification badge › Certification=Developer Associate (node 2023-1693) |
+| Certified Business User (no star) | `business-user` | CCBU | Certification badge › Certification=Business User (node 2023-1862) |
 
 ## Make one
 
